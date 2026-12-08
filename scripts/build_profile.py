@@ -73,7 +73,12 @@ def fetch(login: str, token: str) -> dict:
 
     return {
         "stats": [
-            (u["contributionsCollection"]["contributionCalendar"]["totalContributions"], "contributions in 12 months"),
+            (
+                u["contributionsCollection"]["contributionCalendar"][
+                    "totalContributions"
+                ],
+                "contributions in 12 months",
+            ),
             (sum(r["stargazerCount"] for r in u["repositories"]["nodes"]), "stars"),
             (u["repositories"]["totalCount"], "public repositories"),
             (u["followers"]["totalCount"], "followers"),
@@ -90,18 +95,26 @@ def text(x, y, s, *, size, fill, family=SANS, weight=400):
 
 
 def card(theme: dict, data: dict) -> str:
-    body = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="none" stroke="{theme["line"]}"/>']
+    body = [
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="none" stroke="{theme["line"]}"/>'
+    ]
     for x, (value, label) in zip((26, 216, 284, 420), data["stats"]):
-        body.append(text(x, 64, f"{value:,}", size=28, fill=theme["text"], family=SERIF))
+        body.append(
+            text(x, 64, f"{value:,}", size=28, fill=theme["text"], family=SERIF)
+        )
         body.append(text(x, 88, label, size=13, fill=theme["muted"]))
 
     lx, bar_w = 520, 314
     body.append(text(lx, 34, "Languages", size=14, fill=theme["text"], weight=600))
-    body.append(f'<clipPath id="bar"><rect x="{lx}" y="46" width="{bar_w}" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">')
+    body.append(
+        f'<clipPath id="bar"><rect x="{lx}" y="46" width="{bar_w}" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">'
+    )
     bx = lx
     for _, pct, colour in data["languages"]:
         w = bar_w * pct / 100
-        body.append(f'<rect x="{bx:.1f}" y="46" width="{w + 0.5:.1f}" height="8" fill="{colour}"/>')
+        body.append(
+            f'<rect x="{bx:.1f}" y="46" width="{w + 0.5:.1f}" height="8" fill="{colour}"/>'
+        )
         bx += w
     body.append("</g>")
     for i, (name, pct, colour) in enumerate(data["languages"]):
@@ -113,8 +126,10 @@ def card(theme: dict, data: dict) -> str:
         )
 
     label = escape(
-        "GitHub: " + ", ".join(f"{v:,} {l}" for v, l in data["stats"])
-        + ". Languages: " + ", ".join(f"{n} {p:.1f}%" for n, p, _ in data["languages"])
+        "GitHub: "
+        + ", ".join(f"{v:,} {l}" for v, l in data["stats"])
+        + ". Languages: "
+        + ", ".join(f"{n} {p:.1f}%" for n, p, _ in data["languages"])
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '

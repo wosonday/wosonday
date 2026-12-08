@@ -1,9 +1,10 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f4c75,50:1b998b,100:3a7d44&height=210&section=header&text=Nguyen%20Ba%20Thanh%20Son&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Hydrologist%20%C2%B7%20AI%20Engineer%20%C2%B7%20Research%20%C2%B7%20Engineering&descAlignY=58&descSize=18&animation=fadeIn" alt="Nguyen Ba Thanh Son, Hydrologist and AI Engineer" width="100%" />
+  <img src="./assets/lighthouse-storm.webp" width="100%" alt="ASCII lighthouse in a storm: a ship is struck by lightning and sinks" />
 </p>
-<p align="center">
-  <img src="./assets/lighthouse-storm.webp" width="620" alt="ASCII lighthouse in a storm: a ship is struck by lightning and sinks" />
-</p>
+
+<h1 align="center">Nguyen Ba Thanh Son</h1>
+<p align="center">Hydrologist · AI Engineer · Research · Engineering</p>
+
 <p align="center">
   <a href="https://wosonday.id.vn/">
     <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=1B998B&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Son+%F0%9F%91%8B;M.Sc.+candidate+%40+Nong+Lam+University;SWAT+%2F+SWAT%2B+%C2%B7+CMIP6+%C2%B7+Machine+Learning;Hydrology+%2B+AI+for+water+%26+food+security" alt="Typing SVG" />

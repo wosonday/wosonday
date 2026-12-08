@@ -11,12 +11,12 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "lighthouse-storm.webp"
 FPS = 12
-BRIGHTNESS = 1.45  # 1.0 keeps the colours of lighthouse.html
-GAMMA = 0.8  # below 1.0 lifts the dark sea, rocks and tower
+BRIGHTNESS = 1.6  # 1.0 keeps the colours of lighthouse.html
+GAMMA = 0.75  # below 1.0 lifts the dark sea, rocks and tower
 MAX_MB = 8.5
 BORDER = 18  # pixels taken by the frame on each side
 FRAME_COLOUR, LINE_COLOUR = "#1B998B", "#8a6d2f"  # teal like the title, gold like the lamp
-CROP_TOP, CROP_BOTTOM = 240, 940  # rows kept from the 1680x1230 frames
+CROP_TOP, CROP_BOTTOM = 375, 940  # rows kept from the 1920x1230 frames
 SETTINGS = ((900, 35), (846, 35), (846, 25))  # (width, quality), best first
 
 

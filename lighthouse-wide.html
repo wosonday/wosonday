@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lighthouse.js</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1680px;height:1920px;transform-origin:0 0;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1920px;transform-origin:0 0;cursor:pointer}
 #gl,#ov{position:absolute;left:0;top:0}</style></head>
-<body><div id="stage"><canvas id="gl" width="1680" height="1230"></canvas><canvas id="ov" width="1680" height="1920"></canvas></div>
+<body><div id="stage"><canvas id="gl" width="1920" height="1230"></canvas><canvas id="ov" width="1920" height="1920"></canvas></div>
 <script>
 // shared shell: a cell grid drawn as glyphs, bloom, a HUD line and a panel that scrolls the sim's real source
-const W=1680,HS=1230,H=1920;let CW=6,CH=10,COLS=W/CW,ROWS=HS/CH;
+const W=1920,HS=1230,H=1920;let CW=6,CH=10,COLS=W/CW,ROWS=HS/CH;
 const RAMP=" .'`,:;-~=+*xo%#&@", EXTRA="|/\\_^<>v()[]{}0123456789";
 let GLY=RAMP+EXTRA, NG=GLY.length;const GI=c=>GLY.indexOf(c);
 const glc=document.getElementById('gl'), ovc=document.getElementById('ov');
@@ -127,10 +127,10 @@ function noise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2
   return (hsh(i,j)*(1-u)+hsh(i+1,j)*u)*(1-v)+(hsh(i,j+1)*(1-u)+hsh(i+1,j+1)*u)*v}
 const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1+7,y*2.1)*.3+noise(x*4.3,y*4.3+3)*.15;
 const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-const CX=166,LX=999,LY=355,HZ=780,TURN=5,STRIKES=[{t:9.4,x:550,y:185},{t:13.3,x:1440,y:190}];
+const CX=186,LX=1119,LY=475,HZ=780,TURN=5,STRIKES=[{t:9.4,x:670,y:305},{t:13.3,x:1560,y:310}];
 const drops=[],spray=[],bolts=[],embers=[];
 for(let i=0;i<110;i++)embers.push({x:0,y:0,life:0,max:1});
-for(let i=0;i<2000;i++)drops.push({x:rnd()*2100-100,y:rnd()*1230,v:900+rnd()*520,end:HZ+20+rnd()*430,w:rnd()});
+for(let i=0;i<2300;i++)drops.push({x:rnd()*2340-100,y:rnd()*1230,v:900+rnd()*520,end:HZ+20+rnd()*430,w:rnd()});
 for(let i=0;i<150;i++)spray.push({x:0,y:0,vx:0,vy:0,life:0,max:1});
 function swell(x,row,t){
   // three trains of waves; they get longer and taller as they come closer
@@ -155,7 +155,7 @@ function beam(x,y,t){
 function fall(d,dt){
   // rain comes in on the wind, slanted, and dies on the water
   d.y+=d.v*dt;d.x-=d.v*.38*dt;
-  if(d.y>d.end||d.x<-20){d.y=-rnd()*200;d.x=rnd()*2160-60}
+  if(d.y>d.end||d.x<-20){d.y=-rnd()*200;d.x=rnd()*2400-60}
 }
 function strike(x,y,ang,len,depth,t0,out){
   // lightning is a branch that keeps choosing a crooked way down
@@ -166,7 +166,7 @@ function strike(x,y,ang,len,depth,t0,out){
     if(depth<3&&rnd()<.09)strike(px,py,ang+(rnd()<.5?-1:1)*(.5+rnd()*.5),len*(.28+rnd()*.25),depth+1,tt,out);
   }
 }
-for(const S of STRIKES){const segs=[];strike(S.x,S.y,Math.PI/2+(S.x<840?.06:-.05),HZ-S.y+30,0,0,segs);bolts.push(segs)}
+for(const S of STRIKES){const segs=[];strike(S.x,S.y,Math.PI/2+(S.x<960?.06:-.05),HZ-S.y+30,0,0,segs);bolts.push(segs)}
 const HIT=bolts[0].find(b=>!b.depth&&b.y2>=680).x2,MASTY=680,SEA=885;
 const flash=(t,S)=>{const u=t-S.t;if(u<0||u>1.1)return 0;return Math.exp(-u*5.5)*(.62+.38*Math.sign(Math.sin(u*74)))+(u>.2?.7*Math.exp(-(u-.2)*9):0)};
 const MASTS=[[-9,15,3],[0,20,3.6],[9,14,3]];
@@ -190,13 +190,13 @@ function rig(u,v,burn){
   if(u>.5&&u<4&&v>21&&v<22.6)return [1,'~',2];
   return null;
 }
-const rockTop=x=>806-34*Math.exp(-Math.pow((x-990)/105,2))-16*Math.exp(-Math.pow((x-885)/45,2))+(noise(x*.03,2)-.5)*18;
+const rockTop=x=>806-34*Math.exp(-Math.pow((x-1110)/105,2))-16*Math.exp(-Math.pow((x-1005)/45,2))+(noise(x*.03,2)-.5)*18;
 let T=0,crash=0,strikes=0;
 function step(dt){
   for(const d of drops)fall(d,dt);
   // every big swell breaks against the rock
   const ph=Math.sin(T*1.25+2.2);
-  if(ph>.93&&T-crash>2){crash=T;for(const p of spray){const left=rnd()<.7;p.x=left?830+rnd()*70:1110+rnd()*60;p.y=842+rnd()*14;const a=-Math.PI/2+(left?-.5:.5)*rnd()-.15+rnd()*.3,v=140+rnd()*330;p.vx=Math.cos(a)*v-40;p.vy=Math.sin(a)*v;p.max=p.life=.7+rnd()*1.3}}
+  if(ph>.93&&T-crash>2){crash=T;for(const p of spray){const left=rnd()<.7;p.x=left?950+rnd()*70:1230+rnd()*60;p.y=842+rnd()*14;const a=-Math.PI/2+(left?-.5:.5)*rnd()-.15+rnd()*.3,v=140+rnd()*330;p.vx=Math.cos(a)*v-40;p.vy=Math.sin(a)*v;p.max=p.life=.7+rnd()*1.3}}
   for(const p of spray)if(p.life>0){p.vy+=430*dt;p.vx-=60*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
   strikes=STRIKES.filter(S=>T>S.t).length;
   // burning canvas throws embers downwind
@@ -219,7 +219,7 @@ function frame(t,A){
   }
   // the sea
   for(let r=78;r<R;r++){const d=(r-78)/45;for(let c=0;c<C;c++){
-    const x=c*6+3,y=r*10+5,v=swell(x,r,t),v2=swell(x+6,r,t),sl=v2-v,I=beam(x,LY+Math.abs(x-LX)*.05,t)*(.3+.5*d)+beam(x,y-330,t)*.5,f=fl(x,y);
+    const x=c*6+3,y=r*10+5,v=swell(x,r,t),v2=swell(x+6,r,t),sl=v2-v,I=beam(x,LY+Math.abs(x-LX)*.05,t)*(.3+.5*d)+beam(x,y-210,t)*.5,f=fl(x,y);
     const crest=sm(.5,.9,v),base=(.25+.75*d)*(.35+.65*(v+1)/2);
     let rr=.035*base+crest*.14*d,gg=.2*base+crest*.2*d,bb=.27*base+crest*.24*d;
     const lit=(.25+.75*(v+1)/2+crest*.8);
@@ -243,12 +243,12 @@ function frame(t,A){
    for(let c=Math.floor((sx-150)/6);c<=(sx+150)/6;c++){const px=c*6+3,wl=(SEA+swell(px,88,t)*8)/10,d=Math.abs(px-sx)/150;
      if(hsh(c,(t*8)|0)<.22+churn*.6*(1-d))A.put(c,wl+hsh(c,3)*1.5*churn,.3+churn*.5,.36+churn*.55,.42+churn*.6,hsh(c,(t*5)|0)<.4?A.GI('o'):hsh(c,7)<.5?A.GI('~'):A.GI("'"))}}
   // rock and tower
-  for(let c=138;c<198;c++){const x=c*6+3,top=rockTop(x),e=Math.min(1,(x-835)/40,(1180-x)/40);if(e<=0)continue;
+  for(let c=158;c<218;c++){const x=c*6+3,top=rockTop(x),e=Math.min(1,(x-955)/40,(1300-x)/40);if(e<=0)continue;
     for(let r=Math.round((top+(1-e)*60)/10);r<91;r++){const y=r*10+5,n=hsh(c,r),f=fl(x,y),l=.05+.06*n+f*(.5+.5*n)*.8;A.set(c,r,l,l,l*1.15,n<.25?A.GI('/'):n<.45?A.GI('\\'):A.ramp(.4+n*.5))}}
   // the tower is built on the cell grid, so both sides match
-  for(let r=40;r<=81;r++){const k=(r-40)/41,hw=Math.round(4+3.6*k),band=((r-40)/6|0)%2===1;
+  for(let r=52;r<=81;r++){const k=(r-52)/29,hw=Math.round(4+3.6*k),band=((r-52)/5|0)%2===1;
     for(let i=-hw;i<=hw;i++){const q=i/(hw+.5),f=fl(LX+i*6,r*10),shade=.28+.55*Math.pow(1-Math.abs(q+.3)/1.3,1.6),edge=Math.abs(i)===hw;
-      const l=shade*(band?.3:.46)+f*(q<0?1:.45)*.9,win=(i===0||i===-1)&&(r===52||r===53||r===66||r===67);
+      const l=shade*(band?.3:.46)+f*(q<0?1:.45)*.9,win=(i===0||i===-1)&&(r===60||r===61||r===72||r===73);
       if(win)A.set(CX+i,r,1.0,.6,.2,A.GI('#'));
       else if(band)A.set(CX+i,r,l*2.2,l*.42,l*.38,edge?A.GI('|'):A.GI('='));
       else A.set(CX+i,r,l,l,l*1.06,edge?A.GI('|'):A.ramp(.5+l*.5))}}
@@ -261,23 +261,23 @@ function frame(t,A){
     else if(i>-23&&i<-10)A.set(CX+i,r,l,l,l*1.05,(i===-22||i===-11)?A.GI('|'):A.ramp(.5+l))}
   for(const [i,r] of [[-19,78],[-18,78],[-19,79],[-18,79],[-14,78],[-13,78],[-14,79],[-13,79]])A.set(CX+i,r,1.0,.62,.22,A.GI('#'));
   // gallery deck and railing
-  for(let i=-7;i<=7;i++){A.set(CX+i,39,.55,.55,.6,A.GI('='));A.set(CX+i,38,.34,.34,.38,Math.abs(i)%2===1?A.GI('|'):A.GI('-'))}
+  for(let i=-7;i<=7;i++){A.set(CX+i,51,.55,.55,.6,A.GI('='));A.set(CX+i,50,.34,.34,.38,Math.abs(i)%2===1?A.GI('|'):A.GI('-'))}
   {const th=2*Math.PI*t/TURN+.2*Math.PI,face=Math.max(0,Math.sin(th)),g=1.1+.9*face;
-   for(let r=33;r<=38;r++)for(let i=-3;i<=3;i++){const d=Math.hypot(i,(r-35.5)*1.2)/4,l=g*(1.2-.5*d);
-     A.set(CX+i,r,l*1.5,l*1.08,l*.5,Math.abs(i)===3?A.GI('|'):(i===0&&(r===35||r===36))?A.GI('@'):A.GI('#'))}
+   for(let r=45;r<=50;r++)for(let i=-3;i<=3;i++){const d=Math.hypot(i,(r-47.5)*1.2)/4,l=g*(1.2-.5*d);
+     A.set(CX+i,r,l*1.5,l*1.08,l*.5,Math.abs(i)===3?A.GI('|'):(i===0&&(r===47||r===48))?A.GI('@'):A.GI('#'))}
    const rf=(i,r,ch)=>A.set(CX+i,r,.5,.5,.56,A.GI(ch));
-   for(let i=-4;i<=4;i++)rf(i,32,'=');
-   for(let k=0;k<3;k++){rf(-3+k,31-k,'/');rf(3-k,31-k,'\\');for(let i=-2+k;i<=2-k;i++)rf(i,31-k,k===2?'^':'#')}
-   rf(0,28,'|');rf(0,27,'|')}
+   for(let i=-4;i<=4;i++)rf(i,44,'=');
+   for(let k=0;k<3;k++){rf(-3+k,43-k,'/');rf(3-k,43-k,'\\');for(let i=-2+k;i<=2-k;i++)rf(i,43-k,k===2?'^':'#')}
+   rf(0,40,'|');rf(0,39,'|')}
   // decorations: crescent moon, stars, gulls, a blinking buoy
-  for(let i=0;i<90;i++){const k=.35+.45*Math.max(0,Math.sin(t*2.2+i*1.7)),c=hsh(i,11)*C,r=25+hsh(i,23)*32;
+  for(let i=0;i<90;i++){const k=.35+.45*Math.max(0,Math.sin(t*2.2+i*1.7)),c=hsh(i,11)*C,r=39+hsh(i,23)*28;
     A.put(c,r,k,k,k*1.2,A.GI(i%9===0?'+':i%3===0?'*':'.'))}
-  for(let r=29;r<=45;r++)for(let c=226;c<=252;c++){const x=c*6+3,y=r*10+5,d=Math.hypot(x-1430,y-370);
-    if(d<58&&Math.hypot(x-1456,y-355)>50)A.set(c,r,1.05,.98,.72,A.GI(d>46?'o':'@'))}
-  for(const [x0,y0,v,p] of [[180,400,46,0],[110,440,46,1.9],[250,460,46,3.4],[1180,520,34,.8]]){
-    const c=Math.floor(((x0+v*t)%1760-40)/6),r=Math.round((y0+Math.sin(t*1.3+p)*14)/10),up=Math.sin(t*7+p)>0;
+  for(let r=37;r<=53;r++)for(let c=266;c<=292;c++){const x=c*6+3,y=r*10+5,d=Math.hypot(x-1670,y-450);
+    if(d<58&&Math.hypot(x-1696,y-435)>50)A.set(c,r,1.05,.98,.72,A.GI(d>46?'o':'@'))}
+  for(const [x0,y0,v,p] of [[200,480,46,0],[130,520,46,1.9],[270,545,46,3.4],[1360,600,34,.8]]){
+    const c=Math.floor(((x0+v*t)%2000-40)/6),r=Math.round((y0+Math.sin(t*1.3+p)*14)/10),up=Math.sin(t*7+p)>0;
     [...(up?'\\\\_v_//':'__/v\\__')].forEach((ch,i)=>A.set(c+i-3,r,.82,.86,.95,A.GI(ch)))}
-  {const x=1380,c=Math.round(x/6),r=Math.round((SEA+swell(x,88,t)*8)/10),on=Math.sin(t*4.2)>0;
+  {const x=1620,c=Math.round(x/6),r=Math.round((SEA+swell(x,88,t)*8)/10),on=Math.sin(t*4.2)>0;
     for(let i=-2;i<=2;i++){A.set(c+i,r,.95,.3,.25,A.GI('='));if(Math.abs(i)<2)A.set(c+i,r-1,.95,.35,.3,A.GI('#'))}
     A.set(c,r-2,.8,.8,.85,A.GI('|'));A.set(c,r-3,.8,.8,.85,A.GI('|'));
     for(let i=-1;i<=1;i++)A.set(c+i,r-4,on?1.6:.3,on?.35:.08,on?.25:.06,A.GI(i?'*':'@'))}
@@ -297,7 +297,7 @@ window.SIM={name:'lighthouse.js',kind:'cpu',frame,code:'// lighthouse.js\n'+swel
 </script>
 <script>
 const stage=document.getElementById('stage');
-function fit(){const k=Math.min(innerWidth/1680,innerHeight/1920);stage.style.transform='scale('+k+') translate(-50%,-50%)'}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1920);stage.style.transform='scale('+k+') translate(-50%,-50%)'}
 addEventListener('resize',fit);fit();
 stage.addEventListener('click',()=>location.reload());
 start();

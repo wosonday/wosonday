@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="Nguyen Ba Thanh Son. Hydrologist, AI Engineer, Research, Engineering">
+<title>Nguyen Ba Thanh Son. Hydrologist, AI Engineer, Research, Engineering</title>
+<style>
+  text { font-family: 'Fira Code', Consolas, Menlo, 'DejaVu Sans Mono', monospace; text-anchor: middle; white-space: pre; }
+  .frame { fill: #1B998B; font-size: 15px; }
+  .name { fill: #f4f7fb; font-size: 38px; font-weight: 700; letter-spacing: 3px; }
+  .role { fill: #4fd1c1; font-size: 17px; }
+  .gold { fill: #e0b35a; }
+  .wave { fill: #2f7fa8; font-size: 15px; }
+  .drift { animation: drift 4s linear infinite; }
+  .blink { animation: blink 2.4s ease-in-out infinite; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-72px); } }
+  @keyframes blink { 50% { opacity: .25; } }
+</style>
+<rect width="900" height="150" rx="8" fill="#05080f"/>
+<rect x="15.5" y="15.5" width="869" height="119" fill="none" stroke="#8a6d2f"/>
+
+<!-- ASCII frame, same characters as the lighthouse header -->
+<text class="frame" x="450" y="13" textLength="882">+==============================================================================================+</text>
+<text class="frame" x="450" y="147" textLength="882">+==============================================================================================+</text>
+<g class="frame">
+  <text x="9" y="33">|</text><text x="9" y="52">|</text><text x="9" y="71">|</text><text x="9" y="90">|</text><text x="9" y="109">|</text><text x="9" y="128">|</text>
+  <text x="891" y="33">|</text><text x="891" y="52">|</text><text x="891" y="71">|</text><text x="891" y="90">|</text><text x="891" y="109">|</text><text x="891" y="128">|</text>
+</g>
+
+<text class="name" x="450" y="68">Nguyen Ba Thanh Son</text>
+<text class="role" x="450" y="98">Hydrologist <tspan class="gold">·</tspan> AI Engineer <tspan class="gold">·</tspan> Research <tspan class="gold">·</tspan> Engineering</text>
+
+<!-- lamps on both sides of the name -->
+<g class="gold blink" font-size="20">
+  <text class="gold" x="150" y="63">-=≡ *</text>
+  <text class="gold" x="750" y="63">* ≡=-</text>
+</g>
+
+<!-- drifting sea -->
+<svg x="22" y="108" width="856" height="22">
+  <text class="wave drift" x="0" y="16" style="text-anchor:start" textLength="1008">~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^~-._.-~^</text>
+</svg>
+</svg>

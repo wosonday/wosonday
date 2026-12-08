@@ -2,8 +2,11 @@
   <img src="./assets/lighthouse-storm.webp" width="100%" alt="ASCII lighthouse in a storm: a ship is struck by lightning and sinks" />
 </p>
 
-<h1 align="center">Nguyen Ba Thanh Son</h1>
-<p align="center">Hydrologist · AI Engineer · Research · Engineering</p>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=34&duration=2500&color=1B998B&center=true&vCenter=true&width=650&height=60&repeat=false&lines=Nguyen+Ba+Thanh+Son" alt="Nguyen Ba Thanh Son" />
+  <br />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&color=1B998B&center=true&vCenter=true&width=650&height=36&repeat=false&lines=Hydrologist+%C2%B7+AI+Engineer+%C2%B7+Research+%C2%B7+Engineering" alt="Hydrologist · AI Engineer · Research · Engineering" />
+</p>
 
 <p align="center">
   <a href="https://wosonday.id.vn/">

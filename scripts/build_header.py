@@ -13,7 +13,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "lighthouse-storm.webp
 FPS = 12
 BRIGHTNESS = 1.25  # 1.0 keeps the colours of lighthouse.html
 MAX_MB = 8.5
-CROP_TOP, CROP_BOTTOM = 260, 930  # rows kept from the 1080x1230 frames
+CROP_TOP, CROP_BOTTOM = 240, 940  # rows kept from the 1680x1230 frames
 SETTINGS = ((900, 35), (846, 35), (846, 25))  # (width, quality), best first
 
 

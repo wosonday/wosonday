@@ -2,7 +2,7 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f4c75,50:1b998b,100:3a7d44&height=210&section=header&text=Nguyen%20Ba%20Thanh%20Son&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Hydrologist%20%C2%B7%20AI%20Engineer%20%C2%B7%20Research%20%C2%B7%20Engineering&descAlignY=58&descSize=18&animation=fadeIn" alt="Nguyen Ba Thanh Son, Hydrologist and AI Engineer" width="100%" />
 </p>
 <p align="center">
-  <img src="./assets/lighthouse.svg" width="620" alt="ASCII lighthouse with a rotating beam" />
+  <img src="./assets/lighthouse-storm.webp" width="620" alt="ASCII lighthouse in a storm: a ship is struck by lightning and sinks" />
 </p>
 <p align="center">
   <a href="https://wosonday.id.vn/">

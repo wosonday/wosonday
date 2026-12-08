@@ -13,6 +13,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "lighthouse-storm.webp
 FPS = 12
 BRIGHTNESS = 1.25  # 1.0 keeps the colours of lighthouse.html
 MAX_MB = 8.5
+CROP_TOP, CROP_BOTTOM = 260, 930  # rows kept from the 1080x1230 frames
 SETTINGS = ((900, 35), (846, 35), (846, 25))  # (width, quality), best first
 
 
@@ -20,6 +21,7 @@ def load(files, width):
     frames = []
     for path in files:
         im = Image.open(path).convert("RGB")
+        im = im.crop((0, CROP_TOP, im.width, CROP_BOTTOM))
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
         frames.append(ImageEnhance.Brightness(im).enhance(BRIGHTNESS))
     return frames

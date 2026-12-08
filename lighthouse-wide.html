@@ -269,6 +269,18 @@ function frame(t,A){
    for(let i=-4;i<=4;i++)rf(i,32,'=');
    for(let k=0;k<3;k++){rf(-3+k,31-k,'/');rf(3-k,31-k,'\\');for(let i=-2+k;i<=2-k;i++)rf(i,31-k,k===2?'^':'#')}
    rf(0,28,'|');rf(0,27,'|')}
+  // decorations: crescent moon, stars, gulls, a blinking buoy
+  for(let i=0;i<90;i++){const k=.35+.45*Math.max(0,Math.sin(t*2.2+i*1.7)),c=hsh(i,11)*C,r=25+hsh(i,23)*32;
+    A.put(c,r,k,k,k*1.2,A.GI(i%9===0?'+':i%3===0?'*':'.'))}
+  for(let r=29;r<=45;r++)for(let c=226;c<=252;c++){const x=c*6+3,y=r*10+5,d=Math.hypot(x-1430,y-370);
+    if(d<58&&Math.hypot(x-1456,y-355)>50)A.set(c,r,1.05,.98,.72,A.GI(d>46?'o':'@'))}
+  for(const [x0,y0,v,p] of [[180,400,46,0],[110,440,46,1.9],[250,460,46,3.4],[1180,520,34,.8]]){
+    const c=Math.floor(((x0+v*t)%1760-40)/6),r=Math.round((y0+Math.sin(t*1.3+p)*14)/10),up=Math.sin(t*7+p)>0;
+    [...(up?'\\\\_v_//':'__/v\\__')].forEach((ch,i)=>A.set(c+i-3,r,.82,.86,.95,A.GI(ch)))}
+  {const x=1380,c=Math.round(x/6),r=Math.round((SEA+swell(x,88,t)*8)/10),on=Math.sin(t*4.2)>0;
+    for(let i=-2;i<=2;i++){A.set(c+i,r,.95,.3,.25,A.GI('='));if(Math.abs(i)<2)A.set(c+i,r-1,.95,.35,.3,A.GI('#'))}
+    A.set(c,r-2,.8,.8,.85,A.GI('|'));A.set(c,r-3,.8,.8,.85,A.GI('|'));
+    for(let i=-1;i<=1;i++)A.set(c+i,r-4,on?1.6:.3,on?.35:.08,on?.25:.06,A.GI(i?'*':'@'))}
   // spray, rain, lightning
   for(const p of spray)if(p.life>0){const k=p.life/p.max,f=fl(p.x,p.y),I=beam(p.x,p.y,t),l=.12+.38*k;A.put(p.x/6,p.y/10,l+I*.6+f*.35,l*1.05+I*.4+f*.4,l*1.15+I*.2+f*.5,k>.6?A.GI('*'):k>.3?A.GI("'"):A.GI('.'))}
   for(const d of drops){if(d.y<0)continue;const I=beam(d.x,d.y,t),f=fl(d.x,d.y),l=.1+.11*d.w+f*.5;

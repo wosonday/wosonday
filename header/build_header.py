@@ -1,6 +1,6 @@
 """Join frames from capture_frames.js into the animated header of the README.
 
-Usage: python scripts/build_header.py <frame dir>
+Usage: python header/build_header.py <frame dir>
 Needs Pillow with WebP support.
 """
 
@@ -16,7 +16,7 @@ GAMMA = 0.75  # below 1.0 lifts the dark sea, rocks and tower
 MAX_MB = 8.5
 BORDER = 18  # pixels taken by the frame on each side
 FRAME_COLOUR, LINE_COLOUR = "#1B998B", "#8a6d2f"  # teal like the title, gold like the lamp
-CROP_TOP, CROP_BOTTOM = 375, 940  # rows kept from the 1920x1230 frames
+CROP_TOP, CROP_BOTTOM = 449, 925  # rows kept from the 1920x1230 frames
 SETTINGS = ((900, 35), (846, 35), (846, 25))  # (width, quality), best first
 
 

@@ -1,5 +1,5 @@
-// Screenshot lighthouse.html frame by frame with headless Edge (Node 22+, no packages).
-// Usage: node scripts/capture_frames.js lighthouse-wide.html <frame dir> 16 12
+// Screenshot lighthouse-wide.html frame by frame with headless Edge (Node 22+, no packages).
+// Usage: node header/capture_frames.js header/lighthouse-wide.html <frame dir> 16 12
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');

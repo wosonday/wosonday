@@ -2,9 +2,8 @@
   <img src="./assets/lighthouse-storm.webp" width="100%" alt="ASCII lighthouse in a storm: a ship is struck by lightning and sinks" />
 </p>
 
-<p align="center">
-  <img src="./assets/title.svg" width="100%" alt="Nguyen Ba Thanh Son. Hydrologist, AI Engineer, Research, Engineering" />
-</p>
+<h1 align="center">Nguyen Ba Thanh Son</h1>
+<p align="center">Hydrologist · AI Engineer · Research · Engineering</p>
 
 <p align="center">
   <a href="https://wosonday.id.vn/">
@@ -63,7 +62,3 @@ I combine **physically based models** with **machine learning** to study hydrolo
 
 - **M.Sc.** Environmental Resources Management (Master by research), Nong Lam University, 2025 to present
 - **B.E.** Environmental Resources Management, Nong Lam University, 2020 to 2024
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:3a7d44,50:1b998b,100:0f4c75&height=120&section=footer" alt="" width="100%" />
-</p>

@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-profile-cards
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,12 +26,15 @@ jobs:
       - name: Build SVG cards
         run: python3 scripts/build_profile.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_VIEWS_URL: ${{ vars.PROFILE_VIEWS_URL || secrets.PROFILE_VIEWS_URL }}
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
-          git diff --cached --quiet || git commit -m "chore: update profile cards"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update profile cards"
+            git push
+          fi

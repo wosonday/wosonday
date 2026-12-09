@@ -1,0 +1,15 @@
+name = "wosonday-profile-views"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+COUNTER_KEY = "total"
+
+[[kv_namespaces]]
+binding = "VIEWS"
+id = "ef10c82ad0cd4500a67655c69ce9af46"
+
+# Optional custom domain (uncomment if wosonday.id.vn is managed on Cloudflare):
+# routes = [
+#   { pattern = "views.wosonday.id.vn", custom_domain = true }
+# ]

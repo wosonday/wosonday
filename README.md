@@ -62,3 +62,5 @@ I combine **physically based models** with **machine learning** to study hydrolo
 
 - **M.Sc.** Environmental Resources Management (Master by research), Nong Lam University, 2025 to present
 - **B.E.** Environmental Resources Management, Nong Lam University, 2020 to 2024
+
+<img src="https://wosonday-profile-views.wosonday.workers.dev/pixel.svg" width="1" height="1" alt="" />

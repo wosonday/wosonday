@@ -2,7 +2,7 @@ name: Update profile cards
 
 on:
   schedule:
-    - cron: "0 1 * * *" # every day at 01:00 UTC
+    - cron: "37 0,12 * * *" # twice daily at 00:37 and 12:37 UTC (07:37 and 19:37 ICT)
   workflow_dispatch:
   push:
     branches: [main]

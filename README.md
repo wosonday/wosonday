@@ -51,6 +51,7 @@ I combine **physically based models** with **machine learning** to study hydrolo
 - [**agmag**](https://github.com/wosonday/agmag) · control panel for teams of AI coding agents
 - [**agm-gjetr-panel**](https://github.com/wosonday/agm-gjetr-panel) · Obsidian plugin to monitor and control AI agents
 - [**academic-obsidian**](https://github.com/wosonday/academic-obsidian) · Obsidian vault and CLI for writing papers with Zotero and AI agents
+- [**learn-obsidian**](https://github.com/wosonday/learn-obsidian) · Obsidian vault and CLI for learning with an AI teacher, tested exercises and spaced review
 - [**academic-writing-releases**](https://github.com/wosonday/academic-writing-releases) · Word add-in for academic English
 
 ## GitHub

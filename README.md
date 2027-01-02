@@ -47,8 +47,10 @@ I combine **physically based models** with **machine learning** to study hydrolo
 - [**SpySWAT**](https://github.com/wosonday/SpySWAT) · SWAT calibration, validation and sensitivity analysis
 - [**swatprep**](https://github.com/wosonday/swat-preprocessing) · raw DEM, land-use, soil and weather data to SWAT / SWAT+ inputs
 - [**bcflow**](https://github.com/wosonday/bcflow) · config-driven bias correction of climate data
-- [**Hydrometeorology-indicates**](https://github.com/wosonday/Hydrometeorology-indicates) · drought and climate indices (SPI)
+- [**climate-indicate**](https://github.com/wosonday/climate-indicate) · rainfall, drought (SPI, SRI), temperature, humidity and streamflow indices from daily data
 - [**agmag**](https://github.com/wosonday/agmag) · control panel for teams of AI coding agents
+- [**agm-gjetr-panel**](https://github.com/wosonday/agm-gjetr-panel) · Obsidian plugin to monitor and control AI agents
+- [**academic-obsidian**](https://github.com/wosonday/academic-obsidian) · Obsidian vault and CLI for writing papers with Zotero and AI agents
 - [**academic-writing-releases**](https://github.com/wosonday/academic-writing-releases) · Word add-in for academic English
 
 ## GitHub
